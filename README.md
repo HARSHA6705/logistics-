@@ -5,10 +5,11 @@ Static site, no build step: `index.html` (home), `services.html` (full service d
 ## Run locally
 
 ```bash
-python -m http.server 5500
+npm install
+npm run dev
 ```
 
-Then open http://localhost:5500. Any static host (Netlify, Vercel, S3, nginx) works.
+This starts the Vite dev server at http://localhost:5500 with live reload. The site itself has no build step, so you can deploy the files as-is to any static host (Netlify, Vercel, S3, nginx). Without Node, `python -m http.server 5500` also works.
 
 ## Connecting the backend (`js/config.js`)
 

@@ -252,46 +252,43 @@
   const project = (lat, lon) => [((lon + 180) / 360) * W, ((90 - lat) / 180) * H];
 
   const HUBS = {
-    chennai:   { name: "Chennai, India", lat: 13.08, lon: 80.27, type: "Global headquarters", hq: true, services: "Sea · Air · Road",
-                 text: "Our head office and South Asia operations centre, with direct sailings to Singapore and Jebel Ali and daily air connections to Europe and the Gulf." },
-    mumbai:    { name: "Mumbai, India", lat: 18.95, lon: 72.95, type: "Regional office · Nhava Sheva", services: "Sea · Road · Customs",
-                 text: "Gateway for West India via JNPT, handling FCL exports to the Gulf, Africa and Europe plus bonded trucking inland." },
-    dubai:     { name: "Dubai, UAE", lat: 25.01, lon: 55.06, type: "Middle East hub · Jebel Ali", services: "Sea · Air · Warehousing",
-                 text: "Free-zone warehousing and sea-air transshipment linking the Indian subcontinent with Europe, Africa and the Americas." },
-    singapore: { name: "Singapore", lat: 1.26, lon: 103.84, type: "Southeast Asia hub", services: "Sea · Air · Warehousing",
-                 text: "Transshipment and consolidation centre for intra-Asia and Oceania lanes, with weekly LCL services to 30+ destinations." },
-    hongkong:  { name: "Hong Kong", lat: 22.31, lon: 114.17, type: "Partner office", services: "Air · Sea",
-                 text: "High-value electronics and e-commerce air freight, with consolidated uplift to Europe and North America." },
-    shanghai:  { name: "Shanghai, China", lat: 31.23, lon: 121.47, type: "Partner office", services: "Sea · Customs",
-                 text: "Supplier consolidation and purchase-order management for manufacturing customers sourcing from East China." },
-    rotterdam: { name: "Rotterdam, Netherlands", lat: 51.92, lon: 4.48, type: "European headquarters", services: "Sea · Road · Customs",
-                 text: "Our European base at Europe’s largest port, providing customs brokerage and onward trucking across the EU." },
-    frankfurt: { name: "Frankfurt, Germany", lat: 50.03, lon: 8.57, type: "Air cargo gateway", services: "Air · Road",
-                 text: "Airside handling partner at FRA for time-critical inbound cargo from Asia and onward road feeder services." },
-    newyork:   { name: "New York, USA", lat: 40.67, lon: -74.04, type: "Partner office · Port Newark", services: "Sea · Air · Customs",
-                 text: "US East Coast clearance and distribution through our licensed customs broker partner." },
-    losangeles:{ name: "Los Angeles, USA", lat: 33.74, lon: -118.27, type: "Partner office", services: "Road · Air · Customs",
-                 text: "West Coast distribution and transcontinental trucking connecting both US coasts." },
-    durban:    { name: "Durban, South Africa", lat: -29.86, lon: 31.03, type: "Agency partner", services: "Sea · Road",
-                 text: "Southern Africa gateway for automotive and industrial cargo, with road links to Johannesburg." },
-    sydney:    { name: "Sydney, Australia", lat: -33.87, lon: 151.2, type: "Agency partner", services: "Sea · Customs",
-                 text: "Oceania import services with biosecurity-compliant clearance and metropolitan delivery." }
+    india:       { name: "India", lat: 13.08, lon: 80.27, hq: true, services: "Sea · Air · Road · Customs",
+                   text: "Our home market and operations base, with direct sailings to Southeast Asia and the Gulf, daily air connections to Europe and Africa, and inland trucking nationwide." },
+    uae:         { name: "UAE", lat: 25.01, lon: 55.06, services: "Sea · Air · Warehousing",
+                   text: "Free-zone warehousing and sea-air transshipment linking the Indian subcontinent with Europe, Africa and the Americas." },
+    singapore:   { name: "Singapore", lat: 1.26, lon: 103.84, services: "Sea · Air · Warehousing",
+                   text: "Transshipment and consolidation centre for intra-Asia and Oceania lanes, with weekly LCL services to 30+ destinations." },
+    hongkong:    { name: "Hong Kong", lat: 22.31, lon: 114.17, services: "Air · Sea",
+                   text: "High-value electronics and e-commerce air freight, with consolidated uplift to Europe and North America." },
+    china:       { name: "China", lat: 31.23, lon: 121.47, services: "Sea · Customs",
+                   text: "Supplier consolidation and purchase-order management for manufacturing customers sourcing from China." },
+    netherlands: { name: "Netherlands", lat: 51.92, lon: 4.48, services: "Sea · Road · Customs",
+                   text: "Our European sea gateway, providing customs brokerage and onward trucking across the EU." },
+    germany:     { name: "Germany", lat: 50.03, lon: 8.57, services: "Air · Road",
+                   text: "Airside handling partner for time-critical inbound cargo from Asia, with onward road feeder services." },
+    usa:         { name: "USA", lat: 40.67, lon: -74.04, services: "Sea · Air · Customs",
+                   text: "Clearance and nationwide distribution through our licensed customs broker partner." },
+    southafrica: { name: "South Africa", lat: -29.86, lon: 31.03, services: "Sea · Road",
+                   text: "Southern Africa gateway for automotive and industrial cargo, with inland road links." },
+    australia:   { name: "Australia", lat: -33.87, lon: 151.2, services: "Sea · Customs",
+                   text: "Oceania import services with biosecurity-compliant clearance and metropolitan delivery." }
   };
 
+  // Former Mumbai and Los Angeles lanes are merged into India and USA; same-country lanes are dropped.
   const ROUTES = [
-    ["chennai", "singapore", "ocean"], ["singapore", "shanghai", "ocean"], ["singapore", "hongkong", "ocean"],
-    ["chennai", "dubai", "ocean"], ["mumbai", "dubai", "ocean"], ["dubai", "rotterdam", "ocean"],
-    ["rotterdam", "newyork", "ocean"], ["singapore", "sydney", "ocean"], ["mumbai", "durban", "ocean"],
-    ["chennai", "frankfurt", "air"], ["dubai", "newyork", "air"], ["hongkong", "frankfurt", "air"],
-    ["chennai", "hongkong", "air"], ["frankfurt", "newyork", "air"],
-    ["rotterdam", "frankfurt", "road"], ["chennai", "mumbai", "road"], ["newyork", "losangeles", "road"]
+    ["india", "singapore", "ocean"], ["singapore", "china", "ocean"], ["singapore", "hongkong", "ocean"],
+    ["india", "uae", "ocean"], ["uae", "netherlands", "ocean"], ["netherlands", "usa", "ocean"],
+    ["singapore", "australia", "ocean"], ["india", "southafrica", "ocean"],
+    ["india", "germany", "air"], ["uae", "usa", "air"], ["hongkong", "germany", "air"],
+    ["india", "hongkong", "air"], ["germany", "usa", "air"],
+    ["netherlands", "germany", "road"]
   ];
 
   const svg = $("#network-svg");
   const NS = "http://www.w3.org/2000/svg";
   const make = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
 
-  let selectedHub = "chennai";
+  let selectedHub = "india";
   let activeMode = "all";
 
   if (svg) {
@@ -318,14 +315,14 @@
     const hubEls = {};
     Object.entries(HUBS).forEach(([id, hub]) => {
       const [x, y] = project(hub.lat, hub.lon);
-      const g = make("g", { class: "hub" + (hub.hq ? " hub--hq" : ""), tabindex: "0", role: "button", "aria-label": `${hub.name} — ${hub.type}`, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
+      const g = make("g", { class: "hub" + (hub.hq ? " hub--hq" : ""), tabindex: "0", role: "button", "aria-label": hub.name, transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` });
       g.appendChild(make("circle", { class: "hub__pulse", r: hub.hq ? 9 : 6 }));
       g.appendChild(make("circle", { class: "hub__ring", r: 11 }));
       g.appendChild(make("circle", { class: "hub__dot", r: hub.hq ? 5.5 : 4 }));
       const label = make("text", { class: "hub__label", x: 9, y: -8 });
       label.textContent = hub.name.split(",")[0];
-      if (["losangeles", "mumbai", "singapore"].includes(id)) { label.setAttribute("x", -9); label.setAttribute("text-anchor", "end"); }
-      if (["frankfurt", "singapore", "durban", "mumbai"].includes(id)) label.setAttribute("y", 17);
+      if (["singapore"].includes(id)) { label.setAttribute("x", -9); label.setAttribute("text-anchor", "end"); }
+      if (["germany", "singapore", "southafrica"].includes(id)) label.setAttribute("y", 17);
       g.appendChild(label);
       hubLayer.appendChild(g);
       hubEls[id] = g;
@@ -355,7 +352,6 @@
       Object.entries(hubEls).forEach(([k, g]) => g.classList.toggle("is-selected", k === id));
       $$("button", hubList).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.hub === id)));
       $("#hub-name").textContent = hub.name;
-      $("#hub-type").textContent = hub.type;
       $("#hub-text").textContent = hub.text;
       $("#hub-services").textContent = hub.services;
       $("#hub-lanes").textContent = routeEls.filter((r) => r.a === id || r.b === id).length;
