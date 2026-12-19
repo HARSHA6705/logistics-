@@ -416,7 +416,6 @@ body.menu-open { overflow: hidden; }
 @keyframes pulse { 0% { transform: scale(.6); opacity: .45; } 100% { transform: scale(2.4); opacity: 0; } }
 
 .network__panel { border: 1px solid var(--line-light); padding: 32px 28px; display: flex; flex-direction: column; background: rgba(7,22,41,.55); }
-.network__panel-label { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; font-weight: 600; }
 .network__panel-title { font-size: 24px; line-height: 1.2; font-weight: 800; margin-bottom: 16px; }
 .network__panel-text { color: var(--on-dark); font-size: 13px; line-height: 1.5; min-height: 6.4em; }
 .network__panel-stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light); margin: 6px 0 22px; }
